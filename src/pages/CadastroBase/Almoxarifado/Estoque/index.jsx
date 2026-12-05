@@ -27,7 +27,6 @@ export default function Estoque() {
             console.log(response)
             setRegs(response.items);
             setTotalRows(response.total)
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

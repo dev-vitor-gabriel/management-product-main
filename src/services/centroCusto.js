@@ -2,9 +2,11 @@
 import api from "./api";
 
 
-const getCentroCusto = async (getByCompany = false) => {
+const getCentroCusto = async (getByCompany = false, perPage = null) => {
     try {
-        const response = await api.get(`/centroCusto?getByCompany=${getByCompany}`, );
+        const params = { getByCompany };
+        if (perPage) params.per_page = perPage;
+        const response = await api.get("/centroCusto", { params });
 
         return response.data;
     } catch (error) {

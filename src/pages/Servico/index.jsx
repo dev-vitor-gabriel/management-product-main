@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { PaginationContext } from "../../contexts/pagination";
 import Content from "../../components/Content";
 import PageHeader from "../../components/PageHeader";
@@ -9,7 +9,9 @@ import ServiceTable from "./serviceTable";
 
 export default function Service({ reg = null, tela }) {
     const [services, setServices] = useState([]);
-    const [shouldReload, setShouldReload] = useState(false);
+    const [loadingList, setLoadingList] = useState(true);
+    const [reloadKey, setReloadKey] = useState(0);
+    const listRequest = useRef(0);
 
     const { title, breadItens } = useContext(PaginationContext);
 
@@ -19,23 +21,33 @@ export default function Service({ reg = null, tela }) {
     // Chamada da API - Lista todos os materiais
     
     const fetchServices = async () => {
+        const requestId = ++listRequest.current;
+        setLoadingList(true);
         try {
             const response = await getServices();
+            if (requestId !== listRequest.current || !Array.isArray(response)) return;
             setServices(response);
         } catch (error) {
             console.error("Erro ao buscar:", error);
+        } finally {
+            if (requestId === listRequest.current) setLoadingList(false);
         }
     };
 
     useEffect(() => {
-
         fetchServices();
+    }, [reloadKey]);
 
-        if (shouldReload) {
-            fetchServices();
-            setShouldReload(false);
+    const handleSaved = (row) => {
+        setModalIsOpen(false);
+        if (row?.id_servico_ser) {
+            setServices((current) => [
+                row,
+                ...current.filter((item) => item.id_servico_ser !== row.id_servico_ser),
+            ]);
         }
-    }, [shouldReload]);
+        setReloadKey((key) => key + 1);
+    };
 
     useEffect(() => {
         if (reg != null) {
@@ -100,8 +112,8 @@ export default function Service({ reg = null, tela }) {
                 exportFilename='export_servico'
                 dataset={services.map(reg => ({ 'ID': reg.id_servico_ser, 'Observação': reg.txt_servico_ser, 'Data Criação': formatDate(reg.created_at) }))}
             />
-            <ServiceTable data={services} handleEdit={handleEdit} refresh={fetchServices} tela={tela}/>
-            {modalIsOpen && <ServiceForm service={serviceEdited} onClose={() => { setModalIsOpen(false); setShouldReload(true); }} visible={modalIsOpen} />}
+            <ServiceTable data={services} handleEdit={handleEdit} refresh={fetchServices} tela={tela} loading={loadingList && services.length === 0}/>
+            {modalIsOpen && <ServiceForm service={serviceEdited} onClose={() => setModalIsOpen(false)} onSaved={handleSaved} visible={modalIsOpen} />}
         </Content>
     )
 }

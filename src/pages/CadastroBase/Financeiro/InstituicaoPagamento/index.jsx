@@ -24,7 +24,6 @@ export default function InstituicaoPagamento() {
         try {
             const response = await getInstituicaoPagamento();
             setRegs(response);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

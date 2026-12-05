@@ -24,7 +24,6 @@ export default function CentroCusto() {
         try {
             const response = await getCentroCusto(true);
             setRegs(response.items);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

@@ -12,10 +12,15 @@ export const Button = styled.button`
   min-width: 124px;
   margin: 10px 0px;
   color: white;
-  padding: 10px;
+  padding: 10px 16px;
   border: none;
-  border-radius: 3px;
+  border-radius: 10px;
+  font-weight: 600;
   cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--primary-bg-hover);
+  }
   &:disabled{
     opacity: 0.5;
     cursor: default;

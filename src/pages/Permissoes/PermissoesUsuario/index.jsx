@@ -19,7 +19,6 @@ import {
   getMenus,
   getUsuarioMenu,
   salvarUsuarioMenu,
-  getMenusEmpresa,
 } from "../../../services/menu.js";
 import { getCompanyUsers } from "../../../services/usuario.js";
 import Icon from "../../../components/Icons.jsx";
@@ -47,8 +46,8 @@ export default function PermissoesUsuario() {
       if (menus.length > 0) {
         return;
       }
-      const response = await getMenusEmpresa();
-      setMenus(response);
+      const response = await getMenus();
+      setMenus(Array.isArray(response) ? response : []);
     };
     fetchCompanies();
   }, [debouncedSearch]);
@@ -62,6 +61,9 @@ export default function PermissoesUsuario() {
       menusUsuario = cachedMenuUsuarios[user.id];
     } else {
       menusUsuario = await getUsuarioMenu(user.id);
+      if (!Array.isArray(menusUsuario)) {
+        menusUsuario = [];
+      }
       setCachedMenuUsuarios((prev) => {
         let newCachedMenuUsuarios = { ...prev };
 

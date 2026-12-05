@@ -24,7 +24,6 @@ export default function Funcionario() {
             const response = await getFuncionario();
 
             setRegs(response.items);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

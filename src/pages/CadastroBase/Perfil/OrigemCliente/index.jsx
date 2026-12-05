@@ -19,7 +19,6 @@ export default function OrigemCliente() {
             const response = await getOrigemCliente();
 
             setRegs(response.items);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

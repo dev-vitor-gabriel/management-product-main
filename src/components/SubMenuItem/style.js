@@ -1,48 +1,34 @@
 import styled from "styled-components";
 
-export const Container = styled.div`
-
-    .submenu-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        cursor: pointer;
-        padding: 0px 30px 0px 60px;
-        margin-bottom: 15px;
-    }
-`;
+export const Container = styled.div``;
 
 export const MenuItem = styled.div`
-    width: 95%;
-    border-radius: 0px 30px 30px 0px;
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 8px 10px 8px 70px;
+    gap: 8px;
+    margin: 2px 12px 2px 34px;
+    padding: 8px 12px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: 0.5s all;
-    
+    color: ${(props) => (props.$active ? "#fff" : "#b7b0d4")};
+    background: ${(props) => (props.$active ? "rgba(124, 58, 237, 0.28)" : "transparent")};
+    box-shadow: ${(props) => (props.$active ? "inset 0 0 0 1px rgba(167, 139, 250, 0.25)" : "none")};
+    transition: background 0.15s ease, color 0.15s ease;
+
     svg {
-        color: #495584;
-        transition: 0.5s all;
+        color: inherit;
+        flex-shrink: 0;
     }
     span {
-        color: #495584;
-        font-size: 14px;
+        color: inherit;
+        font-size: 13.5px;
         font-weight: 500;
-        transition: 0.5s all;
     }
 
     &:hover {
-        background-color: var(--primary-bg-color);
+        background: ${(props) => (props.$active ? "rgba(124, 58, 237, 0.34)" : "rgba(255, 255, 255, 0.07)")};
+        color: #fff;
     }
-    &:hover span {
-        color: #ffffff;
-    }
-    &:hover svg {
-        color: #ffffff;
-    }
-
 `;
 
 export const Space4 = styled.span`

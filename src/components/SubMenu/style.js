@@ -6,52 +6,57 @@ export const Container = styled.div`
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
-        padding: 0px 30px 0px 50px;
-        margin-bottom: 15px;
+        margin: 2px 12px 2px 20px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: #b7b0d4;
+        transition: background 0.15s ease, color 0.15s ease;
 
-        margin-top: 20px;
+        svg {
+            color: inherit;
+        }
+    }
+
+    .submenu-item:hover,
+    .submenu-item.active {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
     }
 `;
 
 export const MenuTitle = styled.h3`
-    text-transform: uppercase;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
-    color: #76839a;
-    opacity: 0.7;
+    color: inherit;
 `;
 
 export const MenuItem = styled.div`
-    width: 95%;
-    border-radius: 0px 30px 30px 0px;
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 8px 10px 8px 50px;
+    gap: 8px;
+    margin: 2px 12px 2px 20px;
+    padding: 8px 12px 8px 16px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: 0.5s all;
-    
+    color: ${(props) => (props.$active ? "#fff" : "#b7b0d4")};
+    background: ${(props) => (props.$active ? "rgba(124, 58, 237, 0.28)" : "transparent")};
+    box-shadow: ${(props) => (props.$active ? "inset 0 0 0 1px rgba(167, 139, 250, 0.25)" : "none")};
+    transition: background 0.15s ease, color 0.15s ease;
+
     svg {
-        color: #495584;
-        transition: 0.5s all;
+        color: inherit;
+        flex-shrink: 0;
     }
     span {
-        color: #495584;
-        font-size: 14px;
+        color: inherit;
+        font-size: 13.5px;
         font-weight: 500;
-        transition: 0.5s all;
     }
 
     &:hover {
-        background-color: var(--primary-bg-color);
+        background: ${(props) => (props.$active ? "rgba(124, 58, 237, 0.34)" : "rgba(255, 255, 255, 0.07)")};
+        color: #fff;
     }
-    &:hover span {
-        color: #ffffff;
-    }
-    &:hover svg {
-        color: #ffffff;
-    }
-
 `;
 
 export const Space4 = styled.span`
@@ -60,8 +65,9 @@ export const Space4 = styled.span`
 
 export const FlexRowStart = styled.div`
     display: flex;
-    flex-direction:row;
+    flex-direction: row;
     justify-content: start;
     align-items: center;
     gap: 8px;
+    min-width: 0;
 `;

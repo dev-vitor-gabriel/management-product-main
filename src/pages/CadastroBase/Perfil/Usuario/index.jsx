@@ -24,7 +24,6 @@ export default function Usuario() {
         try {
             const response = await getUsuario();
             setRegs(response);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

@@ -79,6 +79,7 @@ export default function FuncionarioForm({ reg, onClose, visible, refresh }) {
         if(success){
           await refresh();
           toast.success("Registro salvo!");
+          onClose();
         } else {
 
           toast.error("Erro ao cadastrar!");

@@ -12,7 +12,7 @@ const paginationComponentOptions = {
   selectAllRowsItemText: 'Todos',
 };
 // eslint-disable-next-line react/prop-types
-export default function Table({ columns, data = [], inputFilter = true }) {
+export default function Table({ columns, data = [], inputFilter = true, loading = false }) {
   const [filter, setFilter] = useState('');
   const results = filter == '' ? data : data.filter(e => {
     return Object.values(e).join('_').toLowerCase().search(filter.toLowerCase()) != -1;
@@ -30,6 +30,8 @@ export default function Table({ columns, data = [], inputFilter = true }) {
         paginationRowsPerPageOptions={[10, 20, 30]}
         searchable
         paginationComponentOptions={paginationComponentOptions}
+        progressPending={loading}
+        progressComponent={<div style={{ padding: 24 }}>Carregando...</div>}
         noDataComponent={<><PiBracketsSquareLight size={32} style={{ marginRight: 16 }} /> Nenhum registro encontrado.</>}
       />
     </>

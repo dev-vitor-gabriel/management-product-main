@@ -1,24 +1,28 @@
 import styled from "styled-components";
 
 export const BreadMenu = styled.div`
+    margin-top: 2px;
 
     ul {
         display: flex;
+        align-items: center;
     }
 
     li + li::before {
         display: inline-block;
-        color: #6e7e964d;
+        color: #c5cad6;
         content: "/";
         margin: 0px 8px;
     }
 
     li:last-child a {
         color: var(--primary-bg-color);
+        font-weight: 600;
     }
 
     a {
-        color: #76839a;
-        font-size: 14px;
+        color: var(--text-muted);
+        font-size: 13px;
+        font-weight: 500;
     }
 `;

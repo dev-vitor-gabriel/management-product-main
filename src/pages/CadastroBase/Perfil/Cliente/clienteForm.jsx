@@ -17,7 +17,7 @@ import { getCentroCusto } from "../../../../services/centroCusto";
 const schema = yup.object().shape({
   des_cliente_cli: yup.string().min(1).required(),
   telefone_cliente_cli: yup.string().min(1).required(),
-  email_cliente_cli: yup.string().nullable().email(),
+  email_cliente_cli: yup.string().transform((value) => value === "" ? null : value).nullable().email(),
   documento_cliente_cli: yup.string(),
   endereco_cliente_cli: yup.string(),
   id_centro_custo_cli: yup.number().required().positive(),
@@ -69,16 +69,24 @@ export default function ClienteForm({ reg, onClose, visible, refresh, callback }
     setLoadingSubmit(true);
     setTimeout(async () => {
       try {
-        await schema.validate(form);
-        const success = await saveCliente(form);
-        if(success){
+        const payload = {
+          ...form,
+          telefone_cliente_cli: String(form.telefone_cliente_cli || "").replace(/\D/g, ""),
+          documento_cliente_cli: String(form.documento_cliente_cli || "").replace(/\D/g, ""),
+          email_cliente_cli: form.email_cliente_cli || null,
+          endereco_cliente_cli: form.endereco_cliente_cli || null,
+        };
+        await schema.validate(payload);
+        const success = await saveCliente(payload);
+        if(success && success.ok !== false){
           await refresh();
           if(callback) {
             callback(success.data)
           }
           toast.success("Registro salvo!");
+          onClose();
         } else {
-          toast.error("Houve um erro ao salvar o registro!");
+          toast.error(success?.message || "Houve um erro ao salvar o registro!");
         }
 
         setError({});

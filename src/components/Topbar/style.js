@@ -1,58 +1,49 @@
 import styled from 'styled-components';
 
 export const Header = styled.header`
-    background-color: var(--white);
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-   
-    width: calc(100vw - 260px);
-    height: 12vh;
-    padding: 0px 40px;
-    border-left: 1px solid var(--border-color);
+
+    height: var(--topbar-height);
+    padding: 0 28px;
     border-bottom: 1px solid var(--border-color);
-    
+
     position: fixed;
-    z-index: 99;
+    z-index: 98;
     top: 0;
-    left: 260px;
+    left: var(--sidebar-width);
+    right: 0;
 `;
 
-// export const Search = styled.div`
-//     border: 1px solid var(--border-color);
-//     display: flex;
-//     align-items: center;
-//     justify-content: space-between;
-//     width: 350px;
-//     height: 40px;
-//     border-radius: 20px;
-//     padding: 16px 24px;
-
-//     input {
-//         width: 100%;
-//         border: none;
-//         font-size: 16px;
-//         color: #4d5875;
-//     }
-//     input::placeholder {
-//         color: #4d5875;
-//     }
-
-//     button {
-//         padding: 5px;
-//         background: none;
-//         border: none;
-//     }
-// `;
-
 export const Profile = styled.button`
-    border: none;
-    background: none;
+    border: 1px solid var(--border-color);
+    background: #fff;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
 
     img {
-        width: 40px;
-        height: 40px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
+        object-fit: cover;
+        background: #efeafc;
+    }
+
+    .name {
+        font-size: 13.5px;
+        font-weight: 600;
+        max-width: 140px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 `;
 
@@ -62,39 +53,58 @@ export const Menu = styled.div`
 
 export const DropdownProfile = styled.div`
     position: absolute;
-    top: 55px;
+    top: 52px;
     right: 0;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 
-    width: 200px;
+    width: 230px;
     background: var(--white);
-    border: 2px solid var(--border-color);
-    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
 
     .box-profile-info {
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
-        padding: 1rem;
+        padding: 14px 16px 12px;
+        gap: 2px;
+    }
+
+    .box-profile-info h5 {
+        font-size: 14px;
+        font-weight: 700;
     }
 
     .box-profile-info span {
-        color: #76839a;
+        color: var(--text-muted);
         font-size: 12px;
         font-weight: 500;
     }
 
-    a {
+    a, button.menu-action {
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #000;
-        padding: 16px;
+        width: 100%;
+        text-align: left;
+        color: var(--text);
+        padding: 12px 16px;
+        border: none;
         border-top: 1px solid var(--border-color);
+        background: transparent;
+        font-size: 13.5px;
+        font-weight: 500;
     }
-    a:hover {
-        background: rgba(98, 89, 202, 0.1);
+
+    a:hover, button.menu-action:hover {
+        background: #f6f3ff;
+    }
+
+    button.logout {
+        color: #b42318;
     }
 `;

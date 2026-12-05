@@ -23,7 +23,6 @@ export default function Unidade() {
         try {
             const response = await getUnidade();
             setRegs(response);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

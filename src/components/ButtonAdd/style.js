@@ -26,35 +26,43 @@ export const ButtonArea = styled.div`
 `;
 
 export const AddButton = styled.button`
-  background-color: var(--primary-bg-color); /* Ajuste a cor de fundo conforme necessário */
+  background-color: var(--primary-bg-color);
   color: #fff;
   border: none;
-  border-radius: 4px;
-  padding: 8px 16px;
+  border-radius: 10px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 16px rgba(124, 58, 237, 0.18);
 
   &:hover {
-    background-color: #0056b3; /* Ajuste a cor de fundo ao passar o mouse */
+    background-color: var(--primary-bg-hover);
   }
 `;
 
 export const ExportButton = styled.button`
-  background-color: var(--teal); /* Ajuste a cor de fundo conforme necessário */
-  color: #fff;
-  border: none;
-  border-radius: 4px;
-  padding: 8px 16px;
+  background-color: #fff;
+  color: var(--text);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
+
+  svg {
+    color: var(--text);
+  }
 
   &:hover {
-    background-color: #0056b3; /* Ajuste a cor de fundo ao passar o mouse */
+    background-color: #f6f3ff;
+    border-color: #ddd6fe;
   }
 `;

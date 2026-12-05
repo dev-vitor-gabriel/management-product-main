@@ -1,12 +1,11 @@
 import styled from "styled-components";
 
 export const Container = styled.div`
-    margin: 1.5rem 0rem;
+    margin: 4px 0 16px;
 
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    margin-right: 32px;
 
     .btn-area {
         display: flex;

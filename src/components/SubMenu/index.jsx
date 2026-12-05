@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 
 import { Container, FlexRowStart, MenuItem, MenuTitle } from './style';
 
@@ -10,16 +10,28 @@ import {
     MdKeyboardArrowDown,
     MdKeyboardArrowRight
 } from 'react-icons/md';
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Icon from "../Icons";
 
+function containsPath(menu, pathname) {
+    if (menu?.path_menu_mnu && menu.path_menu_mnu === pathname) return true;
+    return (menu?.children || []).some((child) => containsPath(child, pathname));
+}
+
 export default function SubMenu({title, submenu}) {
-    
-    const [showMenu, setShowMenu] = useState(false);
+    const location = useLocation();
+    const active = containsPath(submenu, location.pathname);
+    const [showMenu, setShowMenu] = useState(active);
 
     const navigate = useNavigate();
 
     const { handlePagination } = useContext(PaginationContext);
+
+    useEffect(() => {
+        if (containsPath(submenu, location.pathname)) {
+            setShowMenu(true);
+        }
+    }, [location.pathname, submenu]);
 
     function handleShowMenu() {
         setShowMenu(!showMenu);
@@ -28,15 +40,15 @@ export default function SubMenu({title, submenu}) {
     return(
         <Container> 
             {submenu.children?
-                <div className="submenu-item" onClick={() => handleShowMenu()}>
+                <div className={`submenu-item${active ? " active" : ""}`} onClick={() => handleShowMenu()}>
                     <FlexRowStart>
                         <Icon icon={submenu.icon_menu_mnu} />
                         <MenuTitle hasChildren={true}>{submenu.des_menu_mnu}</MenuTitle>
                     </FlexRowStart>
-                    {showMenu? <MdKeyboardArrowDown size={18} color="#78839a"/> : <MdKeyboardArrowRight size={18} color="#78839a"/> }
+                    {showMenu? <MdKeyboardArrowDown size={18} /> : <MdKeyboardArrowRight size={18} />}
                 </div>
             :
-                <MenuItem onClick={()=> {
+                <MenuItem $active={location.pathname === submenu.path_menu_mnu} onClick={()=> {
                     navigate(submenu.path_menu_mnu)
                     handlePagination(title, [title, submenu.des_menu_mnu])
                 }}>

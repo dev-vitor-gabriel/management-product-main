@@ -6,14 +6,14 @@ const ButtonAdd = ({ adicionar, exportar, onClick, btnExport }) => {
   return (
     <ButtonArea>
       {adicionar && (
-        <AddButton onClick={onClick}>
+        <AddButton type="button" onClick={onClick}>
           <MdAdd size={18} color="#fff" />
           <span>{adicionar}</span>
         </AddButton>
       )}
       {exportar && (
-        <ExportButton onClick={btnExport}>
-          <MdOutlineFileDownload size={18} color="#fff" />
+        <ExportButton type="button" onClick={btnExport}>
+          <MdOutlineFileDownload size={18} />
           <span>{exportar}</span>
         </ExportButton>
       )}

@@ -1,17 +1,20 @@
-import React, {useState, useContext} from "react";
+import React, { useState, useContext } from "react";
 
-import { Link } from "react-router-dom";
-
-import {MdEmail, MdLock} from 'react-icons/md';
+import { MdEmail, MdLock } from 'react-icons/md';
 
 import { AuthContext } from "../../contexts/auth";
 
 import {
-    LoginPage, 
-    ContainerLogin, 
-    Logo,
+    LoginPage,
+    BrandPanel,
+    BrandMark,
+    BrandCopy,
+    BrandFoot,
+    FormPanel,
+    ContainerLogin,
     Form,
     FormTitle,
+    FormHint,
     Input,
     BoxLink,
     Button
@@ -29,46 +32,56 @@ function Login() {
     function handleSignIn(event) {
         event.preventDefault();
 
-        signIn({email, password})
+        signIn({ email, password })
 
         setPassword('');
     }
 
-    return(
+    return (
         <LoginPage>
-            <Logo src={logo} style={{ width: "360px", height: "60px", objectFit: "cover" }} alt="logo"/>
-            <ContainerLogin>
-                <Form onSubmit={handleSignIn}>
-                    <FormTitle>Entrar</FormTitle>
+            <BrandPanel>
+                <BrandMark src={logo} alt="Omnigest" />
+                <BrandCopy>
+                    <h1>Operação, estoque e financeiro no mesmo lugar.</h1>
+                    <p>Acompanhe serviços, movimentações e o caixa sem perder o contexto da empresa.</p>
+                </BrandCopy>
+                <BrandFoot>Omnigest ERP</BrandFoot>
+            </BrandPanel>
+            <FormPanel>
+                <ContainerLogin>
+                    <Form onSubmit={handleSignIn}>
+                        <FormTitle>Entrar</FormTitle>
+                        <FormHint>Use o e-mail e a senha da sua conta.</FormHint>
 
-                    <Input type="email">
-                        <MdEmail size={18} color="#6c757d"/>
-                        <input 
-                            required
-                            type="email" 
-                            placeholder="Email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                        />
-                    </Input>
-                    <Input type="password">
-                        <MdLock size={18} color="#6c757d"/>
-                        <input 
-                            required
-                            type="password" 
-                            placeholder="Senha"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                        />
-                    </Input>
+                        <Input>
+                            <MdEmail size={18} color="#7c3aed" />
+                            <input
+                                required
+                                type="email"
+                                placeholder="Email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                            />
+                        </Input>
+                        <Input>
+                            <MdLock size={18} color="#7c3aed" />
+                            <input
+                                required
+                                type="password"
+                                placeholder="Senha"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                            />
+                        </Input>
 
-                    <BoxLink textalign="right">
-                        <a href="#">Esqueceu sua senha?</a>
-                    </BoxLink>
-                    
-                    <Button>{loadingAuth? <span>Carregando...</span> : <span>Entrar</span>}</Button>
-                </Form>
-            </ContainerLogin>
+                        <BoxLink textalign="right">
+                            <a href="#">Esqueceu sua senha?</a>
+                        </BoxLink>
+
+                        <Button type="submit">{loadingAuth ? <span>Carregando...</span> : <span>Entrar</span>}</Button>
+                    </Form>
+                </ContainerLogin>
+            </FormPanel>
         </LoginPage>
     )
 }

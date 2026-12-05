@@ -2,6 +2,11 @@
 import api from "./api";
 
 
+const getOpcoesServico = async (idCentroCusto) => {
+    const response = await api.get(`/servico/opcoes/${idCentroCusto}`);
+    return response.data;
+};
+
 const getServices = async () => {
     try {
         const response = await api.get("/servico/");
@@ -44,4 +49,4 @@ const saveServices = async (obj) => {
     }
 };
 
-export { getServices, saveServices, deleteService, finalizarService };
+export { getServices, saveServices, deleteService, finalizarService, getOpcoesServico };

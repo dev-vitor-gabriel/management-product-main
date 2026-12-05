@@ -12,7 +12,11 @@ const GetServiceTypeQuery = () => {
   
 const getServiceType = async (id_centro_custo = null) => {
     try {
-        const response = await api.get(`/servicoTipo?id_centro_custo_stp=${id_centro_custo}`);
+        const params = {};
+        if (id_centro_custo) {
+            params.id_centro_custo_stp = id_centro_custo;
+        }
+        const response = await api.get("/servicoTipo", { params });
 
         return response.data;
     } catch (error) {

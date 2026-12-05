@@ -38,6 +38,7 @@ export default function centroCustoForm({ reg, onClose, visible, refresh }) {
         if(success){
           await refresh();
           toast.success("Registro salvo!");
+          onClose();
         } else {
 
           toast.error("aaaa!");

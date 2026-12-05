@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 
 import { AuthContext } from "../../contexts/auth";
 
-import logo from '../../assets/logo-omnigest-light.png';
+import logo from '../../assets/logo-omnigest-dark.png';
 
 import Menu from "../Menu";
 
@@ -16,13 +16,10 @@ export default function Sidenav() {
 
     const { userMenu } = useContext(AuthContext);
 
-
     return (
         <Aside>
             <Logo>
-                <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}>
-                    <img src={logo} alt="logo" style={{ maxWidth: "100%", height: "auto" }} />
-                </div>
+                <img src={logo} alt="Omnigest" />
             </Logo>
             <Nav>
                 {userMenu.map((item, index) => (

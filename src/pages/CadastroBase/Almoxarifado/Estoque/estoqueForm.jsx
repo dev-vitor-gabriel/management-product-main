@@ -54,6 +54,7 @@ export default function EstoqueForm({ estoque, onClose, visible,refresh }) {
         if(success){
           await refresh();
           toast.success("Registro salvo!");
+          onClose();
         } else {
           toast.error("Ocorreu um erro ao salvar o registro!");
         }

@@ -1,18 +1,17 @@
 import styled from "styled-components";
 
-
 export const Container = styled.div`
-    padding: 0px 30px;
+    min-height: 100vh;
+    background: var(--home-color);
 `;
 
-export const ContentPage = styled.div`
-  width: calc(100dwv - 280px);
-  display: flex;
-  flex: 1;
-  overflow: scroll;
-  position: absolute;
-  top: 12vh;
-  left: 280px;
-  padding: 0;
-  margin: 0;
+export const ContentPage = styled.main`
+    position: absolute;
+    top: var(--topbar-height);
+    left: var(--sidebar-width);
+    right: 0;
+    bottom: 0;
+    overflow: auto;
+    background: var(--home-color);
+    padding: 8px 28px 36px;
 `;

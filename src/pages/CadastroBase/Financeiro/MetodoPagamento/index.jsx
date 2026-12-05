@@ -24,7 +24,6 @@ export default function MetodoPagamento() {
         try {
             const response = await getMetodoPagamento();
             setRegs(response.items);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

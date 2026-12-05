@@ -20,7 +20,6 @@ export default function Cliente() {
         try {
             const response = await getCliente();
             setRegs(response.items);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

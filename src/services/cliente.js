@@ -4,7 +4,11 @@ import api from "./api";
 
 const getCliente = async (id_centro_custo = null) => {
     try {
-        const response = await api.get(`/cliente?id_centro_custo_cli=${id_centro_custo}`);
+        const params = {};
+        if (id_centro_custo) {
+            params.id_centro_custo_cli = id_centro_custo;
+        }
+        const response = await api.get("/cliente", { params });
 
         return response.data;
     } catch (error) {
@@ -38,7 +42,11 @@ const saveCliente = async (obj) => {
         }
     } catch (error) {
         console.error("Erro ao buscar:", error);
-        return false;
+        const errors = error.response?.data?.errors;
+        const message = errors
+            ? Object.values(errors).flat().join(" ")
+            : "Houve um erro ao salvar o registro!";
+        return { ok: false, message };
     }
 };
 

@@ -24,7 +24,6 @@ export default function Cargo() {
         try {
             const response = await getCargo();
             setRegs(response);
-            setModalIsOpen(false)
         } catch (error) {
             console.error("Erro ao buscar:", error);
         }

@@ -1,10 +1,12 @@
 import styled from 'styled-components';
 
 export const Aside = styled.aside`
-    width: 260px;
-    background: var(--white);
-
-    overflow: hidden;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: #ece9f8;
+    display: flex;
+    flex-direction: column;
 
     position: fixed;
     z-index: 99;
@@ -13,29 +15,36 @@ export const Aside = styled.aside`
 `;
 
 export const Logo = styled.div`
-    height: 12vh;
-    border-bottom: 1px solid var(--border-color);
+    height: var(--topbar-height);
     display: flex;
     align-items: center;
-    justify-content: center;
+    padding: 0 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+
+    img {
+        width: 188px;
+        height: 44px;
+        object-fit: cover;
+        object-position: center;
+    }
 `;
 
-export const Nav = styled.div`
-    padding: 15px 0;
-    height: 88vh;
-
+export const Nav = styled.nav`
+    padding: 16px 0 24px;
+    flex: 1;
     overflow-y: auto;
 
     &::-webkit-scrollbar {
-        width: 6px;
+        width: 8px;
     }
     &::-webkit-scrollbar-track {
-        background: #fff;
+        background: transparent;
     }
     &::-webkit-scrollbar-thumb {
-        background: rgba(128, 128, 128, 0.5);
+        background: rgba(255, 255, 255, 0.16);
         border-radius: 10px;
-    }   
+    }
 `;
 
 export const NavSubMenu = styled.div`
@@ -53,43 +62,34 @@ export const NavTitle = styled.div`
     cursor: pointer;
 
     h3 {
-        text-transform: uppercase;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
-        color: #76839a;
-        opacity: 0.7;
+        color: #c4bddb;
     }
 `;
 
 export const NavItem = styled.div`
-    width: 95%;
-    border-radius: 0px 30px 30px 0px;
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 8px 10px 8px 50px;
+    gap: 8px;
+    margin: 2px 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: 0.5s all;
-    
+    color: #c4bddb;
+    transition: background 0.15s ease, color 0.15s ease;
+
     svg {
-        color: #495584;
-        transition: 0.5s all;
+        color: inherit;
     }
     span {
-        color: #495584;
+        color: inherit;
         font-size: 14px;
         font-weight: 500;
-        transition: 0.5s all;
     }
 
     &:hover {
-        background-color: var(--primary-bg-color);
+        background: rgba(255, 255, 255, 0.07);
+        color: #fff;
     }
-    &:hover span {
-        color: #ffffff;
-    }
-    &:hover svg {
-        color: #ffffff;
-    }
-
 `;

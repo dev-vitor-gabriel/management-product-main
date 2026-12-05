@@ -8,7 +8,7 @@ import { deleteService, finalizarService } from "../../services/service";
 import { confirmAlert } from "../../utils/alert";
 
 // eslint-disable-next-line react/prop-types
-export default function ServiceTable({ data = [], handleEdit, refresh, tela = ''}) {
+export default function ServiceTable({ data = [], handleEdit, refresh, tela = '', loading = false }) {
 
   const handleDelete = async (id) => {
     confirmAlert({
@@ -73,6 +73,7 @@ export default function ServiceTable({ data = [], handleEdit, refresh, tela = ''
     <Table
       columns={columns}
       data={data}
+      loading={loading}
     />
   )
 }

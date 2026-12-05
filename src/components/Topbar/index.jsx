@@ -1,19 +1,15 @@
 import React, { useContext, useState } from "react";
 
-import { useNavigate } from 'react-router-dom';
-
 import {
     DropdownProfile,
     Header,
     Menu,
-    //Search, 
     Profile
 } from './style';
 
-import { MdOutlinePerson } from 'react-icons/md';
+import { MdLogout, MdOutlinePerson } from 'react-icons/md';
 import { baseUrlImg } from "../../utils/baseUrlImg";
 import imgAvatar from '../../assets/avatar.png';
-
 
 import { AuthContext } from "../../contexts/auth";
 import { PaginationContext } from "../../contexts/pagination";
@@ -24,14 +20,10 @@ export default function Topbar() {
 
     const { user, logout } = useContext(AuthContext);
     const { title, breadItens } = useContext(PaginationContext);
-    const navigate = useNavigate();
 
     const userStorage = localStorage.getItem('user');
-    if (userStorage) {
-    var userObj = JSON.parse(userStorage);
-    } else {
-    console.log('Usuário não encontrado no localStorage');
-    }
+    const userObj = userStorage ? JSON.parse(userStorage) : null;
+    const avatarSrc = userObj?.url_img_user ? `${baseUrlImg}${userObj.url_img_user}` : imgAvatar;
 
     const [showMenuProfile, setShowMenuProfile] = useState(false);
 
@@ -45,46 +37,37 @@ export default function Topbar() {
 
     return (
         <Header>
-            {/* <Search>
-                <input type="text" placeholder="Pesquise por resultados..."/>
-                <button>
-                    <MdSearch size={22} color="#b4bdce"/>
-                </button>
-            </Search> */}
-
             <div>
                 <Title>{title}</Title>
                 <Breadcrumb breadItens={breadItens} />
             </div>
 
-
             <Menu>
-                <Profile onClick={handleShowMenuProfile}>
-                    <img src={`${baseUrlImg}${userObj.url_img_user}`} alt="imagem de perfil" />
+                <Profile onClick={handleShowMenuProfile} type="button">
+                    <img
+                        src={avatarSrc}
+                        alt=""
+                        onError={(event) => {
+                            event.currentTarget.src = imgAvatar;
+                        }}
+                    />
+                    <span className="name">{user?.name || "Conta"}</span>
                 </Profile>
 
                 {showMenuProfile &&
                     <DropdownProfile>
                         <div className="box-profile-info">
-                            <h5>{user.name}</h5>
-                            <span>Administrator</span>
+                            <h5>{user?.name}</h5>
+                            <span>{user?.email}</span>
                         </div>
                         <a href="#">
-                            <MdOutlinePerson size={20} color="#000" />
+                            <MdOutlinePerson size={18} />
                             <span>Perfil</span>
                         </a>
-                        <a href="#">
-                            <MdOutlinePerson size={20} color="#000" />
-                            <span>Ajuda</span>
-                        </a>
-                        <a href="#">
-                            <MdOutlinePerson size={20} color="#000" />
-                            <span>Configurações</span>
-                        </a>
-                        <a onClick={handleLogout}>
-                            <MdOutlinePerson size={20} color="#000" />
+                        <button className="menu-action logout" type="button" onClick={handleLogout}>
+                            <MdLogout size={18} />
                             <span>Sair</span>
-                        </a>
+                        </button>
                     </DropdownProfile>
                 }
             </Menu>

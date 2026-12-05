@@ -38,6 +38,7 @@ export default function InstituicaoPagamentoForm({ reg, onClose, visible, refres
         if(success){
           await refresh();
           toast.success("Registro salvo!");
+          onClose();
         } else {
 
           toast.error("aaaa!");

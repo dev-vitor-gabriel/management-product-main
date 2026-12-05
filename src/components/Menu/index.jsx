@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { Container, FlexRowStart, MenuTitle } from './style';
 
@@ -9,29 +10,52 @@ import {
     MdKeyboardArrowRight,
 } from 'react-icons/md';
 import Icon from "../Icons";
+import { PaginationContext } from "../../contexts/pagination";
+
+function containsPath(menu, pathname) {
+    if (menu?.path_menu_mnu && menu.path_menu_mnu === pathname) return true;
+    return (menu?.children || []).some((child) => containsPath(child, pathname));
+}
 
 export default function Menu({ menu }) {
+    const location = useLocation();
+    const navigate = useNavigate();
+    const { handlePagination } = useContext(PaginationContext);
+    const active = containsPath(menu, location.pathname);
+    const [showMenu, setShowMenu] = useState(active);
 
-    const [showMenu, setShowMenu] = useState(false);
+    useEffect(() => {
+        if (containsPath(menu, location.pathname)) {
+            setShowMenu(true);
+        }
+    }, [location.pathname, menu]);
 
     function handleShowMenu() {
         setShowMenu(!showMenu);
     }
 
+    function openLeaf() {
+        if (!menu.path_menu_mnu) return;
+        navigate(menu.path_menu_mnu);
+        handlePagination(menu.des_menu_mnu, [menu.des_menu_mnu]);
+    }
+
     return (
         <Container>
             {menu.children ?
-                <div className="menu-item" onClick={() => handleShowMenu()}>
+                <div className={`menu-item${active ? " active" : ""}`} onClick={() => handleShowMenu()}>
                     <FlexRowStart>
-                    <Icon icon={menu.icon_menu_mnu} />
-                    <MenuTitle>{menu.des_menu_mnu}</MenuTitle>
+                        <Icon icon={menu.icon_menu_mnu} />
+                        <MenuTitle>{menu.des_menu_mnu}</MenuTitle>
                     </FlexRowStart>
-                    {showMenu? <MdKeyboardArrowDown size={18} color="#78839a"/> : <MdKeyboardArrowRight size={18} color="#78839a"/> }
+                    {showMenu ? <MdKeyboardArrowDown size={18} /> : <MdKeyboardArrowRight size={18} />}
                 </div>
                 :
-                <div className="menu-item">
-
-                    <MenuTitle><Icon icon={menu.icon_menu_mnu} />{menu.des_menu_mnu}</MenuTitle>
+                <div className={`menu-item${active ? " active" : ""}`} onClick={openLeaf}>
+                    <FlexRowStart>
+                        <Icon icon={menu.icon_menu_mnu} />
+                        <MenuTitle>{menu.des_menu_mnu}</MenuTitle>
+                    </FlexRowStart>
                 </div>
             }
 

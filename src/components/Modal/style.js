@@ -20,11 +20,12 @@ export const ModalContainer = styled.div`
 
 export const ModalContent = styled.div`
   background-color: white;
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  width: 800px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  width: min(800px, calc(100vw - 48px));
   height: auto;
+  border: 1px solid var(--border-color);
 `;
 export const ModalScroll = styled.div`
   overflow-y: auto !important;
