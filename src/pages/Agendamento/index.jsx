@@ -14,6 +14,7 @@ import socialFacebook from '../../assets/social_facebook.png';
 import socialInstagram from '../../assets/social_instagram.png';
 import socialWhatsapp from '../../assets/social_whatsapp.png';
 import Card from "./card";
+import { isSafeRouteSegment } from "../../utils/internalPath";
 export default function Agendamento() {
 
     const [form, setForm] = useState({});
@@ -25,6 +26,7 @@ export default function Agendamento() {
     const navigate = useNavigate();
 
     const handleNext = () => {
+        if (!isSafeRouteSegment(empresa)) return;
         navigate(`/agendamento/${empresa}/calendario`, { state:{form,formData} });
     }
 

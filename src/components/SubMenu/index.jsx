@@ -12,6 +12,7 @@ import {
 } from 'react-icons/md';
 import { useLocation, useNavigate } from "react-router-dom";
 import Icon from "../Icons";
+import { isInternalPath } from "../../utils/internalPath";
 
 function containsPath(menu, pathname) {
     if (menu?.path_menu_mnu && menu.path_menu_mnu === pathname) return true;
@@ -49,6 +50,7 @@ export default function SubMenu({title, submenu}) {
                 </div>
             :
                 <MenuItem $active={location.pathname === submenu.path_menu_mnu} onClick={()=> {
+                    if (!isInternalPath(submenu.path_menu_mnu)) return;
                     navigate(submenu.path_menu_mnu)
                     handlePagination(title, [title, submenu.des_menu_mnu])
                 }}>

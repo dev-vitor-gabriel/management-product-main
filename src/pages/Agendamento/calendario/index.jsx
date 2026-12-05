@@ -20,6 +20,7 @@ import socialWhatsapp from '../../../assets/social_whatsapp.png';
 import { getFuncByServices } from "../../../services/agendamento";
 import CardProfissional from "./cardProfissional";
 import { Content } from "./style";
+import { isSafeRouteSegment } from "../../../utils/internalPath";
 
 
 export default function AgendamentoCalendario() {
@@ -43,6 +44,7 @@ export default function AgendamentoCalendario() {
     // redirect pagina de agendamento se for acessada diretamente
     if (!state || !state.formData || !state.formData.entrepriseInfo) {
         setTimeout(() => {
+            if (!isSafeRouteSegment(empresa)) return;
             navigate(`/agendamento/${empresa}`);
         }, 1);
         return (<></>);

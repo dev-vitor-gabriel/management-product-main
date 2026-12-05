@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Navigate } from 'react-router-dom/dist';
+import { Navigate } from 'react-router-dom';
 import { AuthContext } from '../contexts/auth';
 
 export default function Private({children}) {

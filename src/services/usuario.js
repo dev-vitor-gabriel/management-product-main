@@ -4,19 +4,7 @@ import api from "./api";
 
 const getUsuario = async () => {
     try {
-        const authorization = localStorage.getItem("authorization");
-
-        if (authorization) {
-            const parsedAuthorization = JSON.parse(authorization);
-            var token = parsedAuthorization.token;
-        }
-
-        const { data } = await api.get("/user", {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-            },
-        });
-
+        const { data } = await api.get("/user");
         return data;
     } catch (error) {
         console.error("Erro ao buscar:", error);
@@ -32,27 +20,17 @@ const deleteUsuario = async (id) => {
     }
 };
 const saveUsuario = async (obj) => {
-    const authorization = localStorage.getItem("authorization");
-    let token = "";
-
-    if (authorization) {
-        const parsedAuthorization = JSON.parse(authorization);
-        token = parsedAuthorization.token;
-    }
-
     try {
         let response;
         if (obj.id) {
             response = await api.put(`/auth/${obj.id}`, obj, {
                 headers: {
-                    'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/json'
                 }
             });
         } else {
             response = await api.post("/auth/register", obj, {
                 headers: {
-                    'Authorization': `Bearer ${token}`,
                     'Content-Type': 'multipart/form-data'
                 }
             });

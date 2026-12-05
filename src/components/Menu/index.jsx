@@ -11,6 +11,7 @@ import {
 } from 'react-icons/md';
 import Icon from "../Icons";
 import { PaginationContext } from "../../contexts/pagination";
+import { isInternalPath } from "../../utils/internalPath";
 
 function containsPath(menu, pathname) {
     if (menu?.path_menu_mnu && menu.path_menu_mnu === pathname) return true;
@@ -35,7 +36,7 @@ export default function Menu({ menu }) {
     }
 
     function openLeaf() {
-        if (!menu.path_menu_mnu) return;
+        if (!isInternalPath(menu.path_menu_mnu)) return;
         navigate(menu.path_menu_mnu);
         handlePagination(menu.des_menu_mnu, [menu.des_menu_mnu]);
     }

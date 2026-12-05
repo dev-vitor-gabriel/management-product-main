@@ -1,6 +1,7 @@
 import { createContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
+import { clearStoredSession, isAcceptableToken, parseStoredJson } from '../../utils/session';
 
 
 import { toast } from 'react-toastify';
@@ -18,55 +19,27 @@ function AuthProvider({ children }) {
     const navigate = useNavigate();
 
     useEffect(() => {
-        async function loadUser() {
-            const storageUser = localStorage.getItem('user');
+        const authorization = parseStoredJson(localStorage.getItem('authorization'));
+        const storedUser = parseStoredJson(localStorage.getItem('user'));
+        const storedMenu = parseStoredJson(localStorage.getItem('menu'));
+        const sessionIsValid = isAcceptableToken(authorization?.token)
+            && storedUser
+            && typeof storedUser === 'object'
+            && !Array.isArray(storedUser);
 
-            if (storageUser) {
-                setUser(JSON.parse(storageUser));
-                setLoading(false);
-            }
-
+        if (!sessionIsValid) {
+            clearStoredSession();
+            setUser(null);
+            setUserAuthorization(null);
+            setUserMenu([]);
             setLoading(false);
+            return;
         }
 
-        async function loadAuthorization() {
-            const storageAuthorization = localStorage.getItem('authorization');
-            const objAuthorization = JSON.parse(storageAuthorization);
-            if(!objAuthorization?.token){
-                logout();
-                return;
-            }
-            try{
-                const payload = JSON.parse(atob(objAuthorization.token.split('.')[1]));
-                const nowTime = (new Date()).getTime() / 1000;
-                if(payload.exp < nowTime){
-                    logout();
-                    return;
-                }
-            }catch(e){
-                logout();
-                return;
-            }
-
-            if (storageAuthorization) {
-                setUserAuthorization(JSON.parse(storageAuthorization));
-                setLoading(false);
-            }
-
-            setLoading(false);
-        }
-
-        async function loadUserMenu() {
-            const storageMenu = localStorage.getItem('menu');
-
-            if (storageMenu) {
-                setUserMenu(JSON.parse(storageMenu));
-            }
-        }
-
-        loadAuthorization();
-        loadUser();
-        loadUserMenu();
+        setUser(storedUser);
+        setUserAuthorization(authorization);
+        setUserMenu(Array.isArray(storedMenu) ? storedMenu : []);
+        setLoading(false);
     }, [])
 
     async function signUp(data) {
@@ -93,16 +66,26 @@ function AuthProvider({ children }) {
             "password": data.password,
         })
             .then((value) => {
-                console.log(value);
-                setUser(value.data.user);
-                setUserAuthorization(value.data.authorization);
-                setUserMenu(value.data.menu);
+                const authorization = value?.data?.authorization;
+                const nextUser = value?.data?.user;
+                const nextMenu = value?.data?.menu;
 
-                storageUser(value.data.user);
-                storageUserMenu(value.data.menu);
-                storageAuthorization(value.data.authorization);
+                if (!isAcceptableToken(authorization?.token) || !nextUser || typeof nextUser !== 'object') {
+                    clearStoredSession();
+                    toast.error('Não foi possível iniciar a sessão.');
+                    setLoadingAuth(false);
+                    return;
+                }
 
-                toast.success('Seja bem vindo, ' + value.data.user.name + "!");
+                setUser(nextUser);
+                setUserAuthorization(authorization);
+                setUserMenu(Array.isArray(nextMenu) ? nextMenu : []);
+
+                storageUser(nextUser);
+                storageUserMenu(Array.isArray(nextMenu) ? nextMenu : []);
+                storageAuthorization(authorization);
+
+                toast.success('Seja bem vindo, ' + nextUser.name + "!");
                 setLoadingAuth(false);
                 navigate('/');
             })
@@ -114,9 +97,10 @@ function AuthProvider({ children }) {
     }
 
     function logout() {
-        localStorage.removeItem('user');
-        localStorage.removeItem('authorization');
-        localStorage.removeItem('menu');
+        clearStoredSession();
+        setUser(null);
+        setUserAuthorization(null);
+        setUserMenu([]);
         navigate("/login");
     }
 
@@ -134,7 +118,7 @@ function AuthProvider({ children }) {
 
     return (
         <AuthContext.Provider value={{
-            signed: !!user,
+            signed: Boolean(user && isAcceptableToken(userAuthorization?.token)),
             user,
             userAuthorization,
             loading,

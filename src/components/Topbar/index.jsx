@@ -16,14 +16,19 @@ import { PaginationContext } from "../../contexts/pagination";
 import Breadcrumb from "../Breadcrumb";
 import Title from "../Title";
 
+function profileImageSrc(file) {
+    if (typeof file !== 'string') return imgAvatar;
+    if (!/^[A-Za-z0-9][A-Za-z0-9/._-]*$/.test(file)) return imgAvatar;
+    if (file.includes('..') || file.includes('//')) return imgAvatar;
+    return `${baseUrlImg}${file}`;
+}
+
 export default function Topbar() {
 
     const { user, logout } = useContext(AuthContext);
     const { title, breadItens } = useContext(PaginationContext);
 
-    const userStorage = localStorage.getItem('user');
-    const userObj = userStorage ? JSON.parse(userStorage) : null;
-    const avatarSrc = userObj?.url_img_user ? `${baseUrlImg}${userObj.url_img_user}` : imgAvatar;
+    const avatarSrc = profileImageSrc(user?.url_img_user);
 
     const [showMenuProfile, setShowMenuProfile] = useState(false);
 
